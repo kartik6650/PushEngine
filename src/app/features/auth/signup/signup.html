@@ -1,0 +1,37 @@
+<p-toast></p-toast>
+
+<div class="auth-page">
+  <div class="card-wrap">
+    <p-card>
+      <div class="brand">
+        <img [src]="logoUrl" alt="logo" class="logo-img" />
+        <div class="brand-text">
+          <h2>Create account</h2>
+          <small>Start your 5 free dataset analyses</small>
+        </div>
+      </div>
+
+      <form (ngSubmit)="submit()" [formGroup]="form" class="auth-form">
+        <input pInputText formControlName="name" placeholder="Full name" />
+        <input pInputText formControlName="email" placeholder="Email" />
+        <input
+          pInputText
+          formControlName="password"
+          type="password"
+          placeholder="Password (min 6 chars)"
+        />
+
+        <div class="actions">
+          <button pButton label="Create account" type="submit" [disabled]="loading()">
+            <ng-container *ngIf="!loading()">Create account</ng-container>
+            <p-progressSpinner *ngIf="loading()" styleClass="spinner-small"></p-progressSpinner>
+          </button>
+        </div>
+      </form>
+
+      <div class="foot">
+        <span>Already have an account? <a routerLink="/login">Sign in</a></span>
+      </div>
+    </p-card>
+  </div>
+</div>

@@ -1,0 +1,147 @@
+<p-toast position="top-right"></p-toast>
+
+<div class="app-shell-root" [ngClass]="{ 'is-mobile': mobile, 'sidebar-open': sidebarVisible }">
+  <header class="topbar">
+    <div class="glass-effect"></div>
+
+    <div class="topbar-left">
+      <button
+        pButton
+        pRipple
+        icon="pi pi-bars"
+        class="p-button-text p-button-rounded hamburger-btn"
+        (click)="toggleSidebar()"
+        aria-label="Toggle menu"
+      ></button>
+
+      <div class="brand" (click)="navigate('/')">
+        <div class="logo-box">
+          <i class="pi pi-chart-bar"></i>
+        </div>
+        <div class="brand-text">
+          <div class="title">DataAnalyzer</div>
+          <div class="subtitle">AI · Angular · Python</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-wrapper" role="search">
+        <i class="pi pi-search search-icon"></i>
+        <input
+          type="text"
+          pInputText
+          placeholder="Search datasets, insights..."
+          class="search-input"
+        />
+        <div class="kbd-shortcut">⌘K</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button
+        pButton
+        pRipple
+        icon="pi pi-bell"
+        class="p-button-text p-button-rounded notification-btn"
+        pBadge="3"
+        pBadgeSeverity="danger"
+        pTooltip="Notifications"
+        tooltipPosition="bottom"
+      ></button>
+
+      <button
+        pButton
+        label="Connect AI"
+        icon="pi pi-sparkles"
+        class="p-button-outlined p-button-sm ai-connect-btn"
+      ></button>
+
+      <div class="user-profile" pRipple tabindex="0">
+        <p-avatar
+          image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png"
+          shape="circle"
+          styleClass="user-avatar"
+        ></p-avatar>
+        <div class="user-info">
+          <span class="name">Kartik S.</span>
+          <span class="role">Pro Member</span>
+        </div>
+        <i class="pi pi-angle-down ml-2 text-sm opacity-50"></i>
+      </div>
+    </div>
+  </header>
+
+  <p-drawer
+    [(visible)]="sidebarVisible"
+    [modal]="mobile"
+    [showCloseIcon]="false"
+    styleClass="custom-sidebar"
+  >
+    <div class="sidebar-container">
+      <div class="sidebar-mobile-header" *ngIf="mobile">
+        <span class="text-xl font-bold">Menu</span>
+        <button
+          pButton
+          icon="pi pi-times"
+          class="p-button-text p-button-rounded"
+          (click)="sidebarVisible = false"
+        ></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Platform</div>
+
+        <button
+          *ngFor="let m of menu"
+          pButton
+          pRipple
+          class="nav-item p-button-text"
+          (click)="navigate(m.route)"
+          [ngClass]="{ 'active-route': currentRoute === m.route }"
+        >
+          <div class="nav-indicator"></div>
+          <i class="{{ m.icon }} nav-icon"></i>
+          <span class="nav-label">{{ m.label }}</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="upgrade-card">
+          <div class="icon-circle">
+            <i class="pi pi-bolt"></i>
+          </div>
+          <div class="upgrade-text">
+            <span>Upgrade Plan</span>
+            <small>Unlock AI features</small>
+          </div>
+          <button
+            pButton
+            icon="pi pi-arrow-right"
+            class="p-button-rounded p-button-text p-button-sm"
+          ></button>
+        </div>
+        <div class="version-info">v1.0 • {{ currentYear }}</div>
+      </div>
+    </div>
+  </p-drawer>
+
+  <div class="main-layout">
+    <main class="content-area">
+      <router-outlet></router-outlet>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span>© {{ currentYear }} DataAnalyzer Inc.</span>
+      </div>
+      <div class="footer-links">
+        <a (click)="navigate('/privacy')">Privacy Policy</a>
+        <span class="divider">•</span>
+        <a (click)="navigate('/terms')">Terms of Service</a>
+        <span class="divider">•</span>
+        <a href="#">Support</a>
+      </div>
+    </footer>
+  </div>
+</div>

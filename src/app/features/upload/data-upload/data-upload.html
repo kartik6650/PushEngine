@@ -1,0 +1,174 @@
+<!-- src/app/features/upload/data-upload/data-upload.html -->
+
+<section class="upload-wrapper">
+  <!-- Page header -->
+  <div class="page-header">
+    <h2>Upload Dataset</h2>
+    <p class="subtitle">CSV, Excel Files • Max 50MB</p>
+  </div>
+
+  <!-- Drag & Drop Zone -->
+  <div
+    class="drop-zone"
+    [class.dragover]="dragging"
+    (dragenter)="onDragEnter()"
+    (dragleave)="onDragLeave()"
+    (drop)="onDrop($event)"
+  >
+    <div class="drop-content">
+      <i class="pi pi-upload upload-icon" aria-hidden="true"></i>
+
+      <p class="drop-text">
+        <strong>Drag & drop</strong> your dataset here
+        <br />
+        or
+      </p>
+
+      <button
+        pButton
+        type="button"
+        label="Choose File"
+        class="p-button-rounded p-button-primary"
+        (click)="fileInput.click()"
+      ></button>
+
+      <input
+        type="file"
+        #fileInput
+        hidden
+        accept=".csv,.tsv,.txt,.xls,.xlsx"
+        (change)="onFileSelect($event)"
+      />
+    </div>
+  </div>
+
+  <!-- File info -->
+  <div *ngIf="fileName" class="file-summary">
+    <span class="label">SELECTED:</span>
+    <span class="value">{{ fileName }} ({{ fileSize / 1024 / 1024 | number : '1.2-2' }} MB)</span>
+  </div>
+
+  <!-- Parsing progress -->
+  <div *ngIf="parsing" class="parse-progress">
+    <p-progressBar [value]="progress"></p-progressBar>
+    <p class="progress-label">Parsing file... {{ progress }}%</p>
+  </div>
+
+  <!-- PREVIEW HERO (demo image + meta + actions) -->
+  <div *ngIf="previewRows.length || fileName" class="preview-card-hero">
+    <div class="preview-grid">
+      <!-- IMAGE -->
+      <div class="preview-img-wrap" role="img" aria-label="Dataset preview">
+        <img
+          class="preview-image w-full"
+          [src]="demoImagePath"
+          alt="Dataset demo preview"
+          (error)="onDemoImageError()"
+        />
+
+        <div class="image-overlay">
+          <button
+            pButton
+            type="button"
+            label="Open Full"
+            class="p-button-sm p-button-outlined"
+            (click)="openDemo()"
+          ></button>
+
+          <a [href]="demoImagePath" download>
+            <button
+              pButton
+              type="button"
+              label="Download"
+              class="p-button-sm p-button-secondary"
+            ></button>
+          </a>
+        </div>
+      </div>
+
+      <!-- META -->
+      <div class="preview-meta">
+        <div class="meta-head">
+          <h3 class="meta-title">{{ fileName ?? 'Demo Preview' }}</h3>
+          <div class="meta-sub">
+            Rows previewed: <strong>{{ previewRows.length }}</strong>
+          </div>
+        </div>
+
+        <div class="meta-stats">
+          <div class="stat">
+            <span class="label">Size</span>
+            <span class="value">{{
+              fileSize ? (fileSize / 1024 / 1024 | number : '1.2-2') + ' MB' : '—'
+            }}</span>
+          </div>
+
+          <div class="stat">
+            <span class="label">Columns</span>
+            <span class="value">{{ columns.length }}</span>
+          </div>
+
+          <div class="actions">
+            <button
+              pButton
+              type="button"
+              label="Export Preview"
+              class="p-button-text"
+              (click)="exportPreviewAsCSV()"
+            ></button>
+            <button
+              pButton
+              type="button"
+              label="Upload to Server"
+              class="p-button-primary"
+              [disabled]="uploading || !previewRows.length"
+              (click)="uploadToServer()"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview table (fallback detailed table) -->
+  <div *ngIf="previewRows.length" class="preview-table">
+    <div class="preview-header">
+      <h3>Preview ({{ previewRows.length }} rows)</h3>
+    </div>
+
+    <p-table [value]="previewRows">
+      <ng-template pTemplate="header">
+        <tr>
+          <th *ngFor="let col of columns">{{ col }}</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-row>
+        <tr>
+          <td *ngFor="let col of columns">{{ row[col] }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="!previewRows.length && !dragging">
+    <p class="hint">No preview available. Drop a CSV/XLSX file above to see the preview.</p>
+  </div>
+
+  <!-- Upload progress -->
+  <div *ngIf="uploading" class="upload-progress">
+    <p-progressBar [value]="uploadPercent"></p-progressBar>
+    <p class="progress-label">Uploading... {{ uploadPercent }}%</p>
+    <button
+      pButton
+      type="button"
+      label="Cancel Upload"
+      class="p-button-danger p-button-text"
+      (click)="cancelUpload()"
+    ></button>
+  </div>
+
+  <!-- small footer -->
+  <footer class="uploader-footer">© {{ currentYear }} DataAnalyzer — Built with ♥</footer>
+</section>

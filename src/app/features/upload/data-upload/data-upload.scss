@@ -1,0 +1,276 @@
+// =========================================
+// Variables & Theme
+// =========================================
+$bg-dark: #0f172a; // Slate 900
+$bg-card: #1e293b; // Slate 800
+$primary: #6366f1; // Indigo 500
+$primary-glow: rgba(99, 102, 241, 0.25);
+$accent: #06b6d4; // Cyan 500
+$text-main: #f8fafc; // Slate 50
+$text-muted: #94a3b8; // Slate 400
+$border-color: rgba(255, 255, 255, 0.08);
+$success: #10b981;
+$danger: #ef4444;
+:host ::ng-deep {
+  td {
+    padding: 12px;
+  }
+}
+// Mixin for Glass Effect
+@mixin glass-panel {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+:host {
+  display: block;
+  width: 100%;
+  animation: fade-in 0.5s ease-out;
+}
+
+.upload-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-bottom: 4rem; // Space for footer
+}
+
+// =========================================
+// 1. Page Header
+// =========================================
+.page-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff 0%, $text-muted 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    color: $text-muted;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+}
+
+// =========================================
+// 2. Drag & Drop Zone
+// =========================================
+.drop-zone {
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+  border: 2px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 4rem 2rem;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  overflow: hidden;
+
+  // Hover & Dragover States
+  &:hover,
+  &.dragover {
+    border-color: $primary;
+    background: rgba(99, 102, 241, 0.05);
+    transform: translateY(-2px);
+
+    .upload-icon {
+      color: $primary;
+      transform: scale(1.1) translateY(-5px);
+      text-shadow: 0 0 20px $primary-glow;
+    }
+  }
+
+  // Active Drag State specifically
+  &.dragover {
+    background: rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+  }
+
+  .drop-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .upload-icon {
+    font-size: 3.5rem;
+    color: rgba(255, 255, 255, 0.2);
+    transition: all 0.4s ease;
+    margin-bottom: 0.5rem;
+  }
+
+  .drop-text {
+    font-size: 1.1rem;
+    color: $text-muted;
+    line-height: 1.6;
+
+    strong {
+      color: $text-main;
+      font-weight: 600;
+    }
+  }
+}
+
+// =========================================
+// 3. File Info & Progress
+// =========================================
+.file-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 1.5rem;
+  background: rgba(16, 185, 129, 0.1); // Green tint
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 50px;
+  color: #34d399;
+  font-size: 0.9rem;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  animation: slide-up 0.3s ease-out;
+
+  .label {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    opacity: 0.8;
+  }
+
+  .value {
+    font-weight: 500;
+  }
+}
+
+.parse-progress,
+.upload-progress {
+  margin: 2rem 0;
+  background: $bg-card;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid $border-color;
+
+  .progress-label {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: $text-muted;
+    text-align: right;
+    font-family: monospace;
+  }
+}
+
+// =========================================
+// 4. Preview Card & Table
+// =========================================
+.preview-card {
+  margin-top: 3rem;
+  // Reset PrimeNG Card styles
+  ::ng-deep .p-card {
+    @include glass-panel;
+    box-shadow: none;
+    background: $bg-card; // Solid bg for readability
+
+    .p-card-body {
+      padding: 0; // Remove padding to let table hit edges
+    }
+
+    .p-card-content {
+      padding: 0;
+    }
+  }
+
+  .p-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid $border-color;
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: $text-main;
+      margin: 0;
+    }
+  }
+}
+
+// Scoped PrimeNG Table Styling
+
+// =========================================
+// 5. Action Buttons
+// =========================================
+.server-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px dashed $border-color;
+}
+
+// =========================================
+// Animations & Media Queries
+// =========================================
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .upload-wrapper {
+    padding: 1rem;
+  }
+
+  .drop-zone {
+    padding: 2.5rem 1rem;
+
+    .upload-icon {
+      font-size: 2.5rem;
+    }
+  }
+
+  .preview-card .p-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .server-actions {
+    flex-direction: column-reverse;
+
+    button {
+      width: 100%;
+    }
+  }
+}

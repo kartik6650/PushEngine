@@ -1,0 +1,35 @@
+<p-toast></p-toast>
+
+<div class="auth-page">
+  <div class="card-wrap">
+    <p-card>
+      <div class="brand">
+        <img [src]="logoUrl" alt="logo" class="logo-img" />
+        <div class="brand-text">
+          <h2>DataAnalyzer</h2>
+          <small>Sign in to your account</small>
+        </div>
+      </div>
+
+      <form (ngSubmit)="submit()" [formGroup]="form" class="auth-form">
+        <label class="p-mb-2">Email</label>
+        <input pInputText formControlName="email" type="email" placeholder="you@company.com" />
+
+        <label class="p-mt-3 p-mb-2">Password</label>
+        <input pInputText formControlName="password" type="password" placeholder="••••••••" />
+
+        <div class="actions">
+          <button pButton label="Sign in" type="submit" [disabled]="loading()">
+            <ng-container *ngIf="!loading()">Sign in</ng-container>
+            <p-progressSpinner *ngIf="loading()" styleClass="spinner-small"></p-progressSpinner>
+          </button>
+        </div>
+      </form>
+
+      <div class="foot">
+        <span>New? <a routerLink="/signup">Create account</a></span>
+        <span class="muted">• Forgot password?</span>
+      </div>
+    </p-card>
+  </div>
+</div>

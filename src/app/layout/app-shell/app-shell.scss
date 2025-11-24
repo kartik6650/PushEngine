@@ -1,0 +1,437 @@
+// Variables
+$bg-dark: #0f172a; // Slate 900
+$bg-card: #1e293b; // Slate 800
+$primary: #6366f1; // Indigo 500
+$primary-glow: rgba(99, 102, 241, 0.5);
+$accent: #06b6d4; // Cyan 500
+$text-main: #f8fafc; // Slate 50
+$text-muted: #94a3b8; // Slate 400
+$border-color: rgba(255, 255, 255, 0.08);
+$glass-bg: rgba(15, 23, 42, 0.85);
+
+// Mixins
+@mixin glass-panel {
+  background: $glass-bg;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid $border-color;
+}
+
+:host {
+  display: block;
+  //   height: 100vh;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: $text-main;
+  background-color: $bg-dark;
+}
+
+.app-shell-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  // Layout logic for Desktop Sidebar spacing
+  &.sidebar-open:not(.is-mobile) {
+    .main-layout {
+      margin-left: 280px; // Width of sidebar
+    }
+  }
+}
+
+/* -------------------------------------------
+   TOPBAR
+------------------------------------------- */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  @include glass-panel;
+  transition: all 0.3s ease;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 240px;
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    user-select: none;
+
+    .logo-box {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, $primary, $accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px $primary-glow;
+
+      i {
+        font-size: 1.1rem;
+        color: white;
+      }
+    }
+
+    .brand-text {
+      line-height: 1.2;
+      .title {
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: -0.01em;
+      }
+      .subtitle {
+        font-size: 0.7rem;
+        color: $text-muted;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+.topbar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+
+  .search-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: $text-muted;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0.6rem 1rem 0.6rem 2.5rem;
+      color: $text-main;
+      transition: all 0.2s;
+
+      &:focus {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: $primary;
+        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+      }
+    }
+
+    .kbd-shortcut {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      color: $text-muted;
+    }
+  }
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 240px;
+  justify-content: flex-end;
+
+  .ai-connect-btn {
+    color: $accent;
+    border-color: rgba($accent, 0.5);
+    &:hover {
+      background: rgba($accent, 0.1);
+    }
+  }
+
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 4px 8px 4px 4px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border: 1px solid transparent;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: $border-color;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+      line-height: 1.1;
+
+      .name {
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .role {
+        font-size: 0.7rem;
+        color: $accent;
+      }
+    }
+  }
+}
+
+/* -------------------------------------------
+   SIDEBAR (Using PrimeNG styling overrides)
+------------------------------------------- */
+:host ::ng-deep .p-drawer {
+  background: $bg-dark !important;
+  border-right: 1px solid $border-color;
+  width: 280px !important;
+  padding: 0 !important;
+
+  .p-drawer-content {
+    padding: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+// Adjust top padding to sit below header on desktop
+:host ::ng-deep .p-drawer:not(.p-sidebar-active) {
+  // Hidden state
+}
+
+// If modal is false (Desktop), we push it down
+.app-shell-root:not(.is-mobile) {
+  ::ng-deep .p-drawer {
+    top: 64px !important; // Height of header
+    height: calc(100vh - 64px) !important;
+    box-shadow: none;
+  }
+}
+
+.sidebar-container {
+  padding: 1.5rem 1rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-mobile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $border-color;
+}
+
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .nav-section-label {
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: $text-muted;
+    margin: 1rem 0 0.5rem 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-item {
+    width: 100%;
+    justify-content: flex-start;
+    color: $text-muted;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    position: relative;
+    transition: all 0.2s;
+    overflow: hidden;
+
+    .nav-icon {
+      margin-right: 12px;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+
+    .nav-label {
+      font-weight: 500;
+    }
+
+    .nav-indicator {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%) scaleY(0);
+      height: 20px;
+      width: 3px;
+      background: $primary;
+      border-radius: 0 4px 4px 0;
+      transition: transform 0.2s;
+    }
+
+    &:hover {
+      color: $text-main;
+      background: rgba(255, 255, 255, 0.03);
+      .nav-icon {
+        color: $primary;
+      }
+    }
+
+    &.active-route {
+      background: rgba(99, 102, 241, 0.1);
+      color: white;
+
+      .nav-icon {
+        color: $primary;
+      }
+      .nav-indicator {
+        transform: translateY(-50%) scaleY(1);
+      }
+    }
+  }
+}
+
+.sidebar-footer {
+  margin-top: auto;
+
+  .upgrade-card {
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.5) 100%);
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+
+    .icon-circle {
+      width: 32px;
+      height: 32px;
+      background: rgba(234, 179, 8, 0.2); // Yellow tint
+      color: #fbbf24;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .upgrade-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      span {
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      small {
+        font-size: 0.7rem;
+        color: $text-muted;
+      }
+    }
+  }
+
+  .version-info {
+    text-align: center;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* -------------------------------------------
+   MAIN CONTENT & FOOTER
+------------------------------------------- */
+.main-layout {
+  margin-top: 64px; // Header offset
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s ease;
+}
+
+.content-area {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.app-footer {
+  border-top: 1px solid $border-color;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: $text-muted;
+  font-size: 0.85rem;
+  background: $bg-dark;
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    a {
+      color: $text-muted;
+      text-decoration: none;
+      &:hover {
+        color: $primary;
+      }
+    }
+
+    .divider {
+      opacity: 0.3;
+    }
+  }
+}
+
+/* -------------------------------------------
+   RESPONSIVE
+------------------------------------------- */
+@media (max-width: 991px) {
+  .topbar-center {
+    display: none;
+  }
+
+  .brand-text {
+    display: none !important;
+  }
+
+  .topbar {
+    padding: 0 1rem;
+  }
+
+  .content-area {
+    padding: 1rem;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}

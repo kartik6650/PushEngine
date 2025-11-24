@@ -1,0 +1,59 @@
+.auth-page {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.card-wrap {
+  width: 420px;
+  max-width: 95%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.logo-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.brand-text h2 {
+  margin: 0;
+}
+.brand-text small {
+  opacity: 0.75;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.spinner-small {
+  width: 18px;
+  height: 18px;
+}
+
+.foot {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+.muted {
+  color: rgba(0, 0, 0, 0.45);
+}
